@@ -1,0 +1,15 @@
+{% extends "auth_base.html" %}
+{% block title %}Log in{% endblock %}
+{% block form %}
+<h2>Welcome back 👋</h2>
+<p class="sub">Log in to continue to your dashboard.</p>
+{% if error %}<div class="banner red" role="alert">{{error}}</div>{% endif %}
+<form method="post" autocomplete="on">
+  <input type="hidden" name="next" value="{{next}}">
+  <label>Email<input type="email" name="email" value="{{email}}" required autofocus autocomplete="username" maxlength="120" placeholder="you@example.com"></label>
+  <label>Password<input type="password" name="password" required autocomplete="current-password" data-pw placeholder="Your password"></label>
+  <label class="check"><input type="checkbox" data-show> Show password</label>
+  <button class="btn wide-btn">Log in →</button>
+</form>
+<p class="switch">New here? <a href="/register">Create an account</a></p>
+{% endblock %}

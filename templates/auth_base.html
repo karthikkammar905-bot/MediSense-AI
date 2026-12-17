@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Welcome{% endblock %} · AI Health Assistant</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||"ocean"}catch(e){}</script>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="auth">
+  <section class="auth-info">
+    <a class="brand" href="/login"><span class="logo">✚</span><span>AI Health<br><b>Assistant</b></span></a>
+    <h1>Your smart <span>wellness companion</span></h1>
+    <p>Check symptoms, chat with Medi, track your health and never miss a reminder. Your records stay private to your account.</p>
+    <ul class="perks">
+      <li><i>🩺</i>Symptom checker with emergency detection</li>
+      <li><i>🤖</i>AI chatbot with voice support</li>
+      <li><i>💊</i>Medicine reminders and weekly report</li>
+      <li><i>🔒</i>Passwords are stored hashed, never as plain text</li>
+    </ul>
+    <p class="sos">🚨 In an emergency call <b>112</b> or <b>108</b>. Do not wait to log in.</p>
+  </section>
+  <section class="auth-card card">
+    {% block form %}{% endblock %}
+    <div class="themes" role="group" aria-label="Colour theme"><span>Theme</span><button data-t="ocean" title="Ocean" aria-label="Ocean theme"></button><button data-t="sunset" title="Sunset" aria-label="Sunset theme"></button><button data-t="mint" title="Mint (light)" aria-label="Mint light theme"></button></div>
+  </section>
+</div>
+<script src="/static/theme.js"></script>
+<script>
+document.querySelectorAll('[data-show]').forEach(c => c.addEventListener('change', () =>
+  document.querySelectorAll('input[data-pw]').forEach(i => i.type = c.checked ? 'text' : 'password')));
+</script>
+</body>
+</html>

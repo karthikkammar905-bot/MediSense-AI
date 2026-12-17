@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block body %}
+<h1 class="title">📊 Weekly Health Report</h1><p class="sub">Summary of your last seven days.</p>
+<div class="stats">
+  <div class="card"><b>{{checks|length}}</b>health checks</div>
+  <div class="card"><b>{{total_water}}</b>glasses of water</div>
+  <div class="card"><b>{{taken}}</b>reminders completed</div>
+  <div class="card"><b>{{bmi}}</b>latest BMI</div>
+</div>
+<div class="two">
+<div class="card"><h2>Water intake</h2>
+  <div class="columns">{% for d, n in bars %}<div><em>{{n}}</em><u style="height:{{[n*14,140]|min + 4}}px"></u><span>{{d}}</span></div>{% endfor %}</div>
+  <form method="post" action="/water"><button class="btn">+ Add a glass ({{today_water}} today)</button></form>
+</div>
+<div class="card"><h2>Recent checks</h2>
+  {% for time, result, level, color in checks[:5] %}<div class="row-item"><div><b>{{result if result!='-' else 'Danger sign alert'}}</b><small>{{time}}</small></div><span class="badge {{color}}">{{level}}</span></div>
+  {% else %}<p class="note">No checks this week.</p>{% endfor %}
+</div>
+</div>
+<button class="btn ghost" onclick="print()">🖨 Print report</button>
+{% endblock %}

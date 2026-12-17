@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block body %}
+<h1 class="title">⚖️ BMI Calculator</h1><p class="sub">Body mass index is a quick screening number for adults.</p>
+<div class="two">
+<form method="post" class="card">
+  <label>Height (cm)<input type="number" step="any" name="height" required value="{{form.get('height','')}}"></label>
+  <label>Weight (kg)<input type="number" step="any" name="weight" required value="{{form.get('weight','')}}"></label>
+  <label>Age<input type="number" name="age" required value="{{form.get('age','')}}"></label>
+  <button class="btn">Calculate</button>
+</form>
+<div class="card center">
+  {% if result %}
+    <div class="big-num">{{result.value}}</div>
+    <div class="banner {{result.color}}">{{result.label}}</div>
+    {% if result.pos is not none %}<div class="gauge"><u style="left:{{result.pos}}%"></u></div><div class="scale"><span>Under</span><span>Normal</span><span>Over</span><span>Obesity</span></div>{% endif %}
+    <p class="note">BMI does not measure body fat or muscle. Lower cut-offs are often used for Indian adults, so ask a doctor what suits you.</p>
+  {% else %}<div class="big">⚖️</div><p class="note">{{error or 'Enter your details to see the result.'}}</p>{% endif %}
+</div>
+</div>
+{% endblock %}

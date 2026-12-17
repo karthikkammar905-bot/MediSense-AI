@@ -1,0 +1,18 @@
+{% extends "auth_base.html" %}
+{% block title %}Create account{% endblock %}
+{% block form %}
+<h2>Create your account ✨</h2>
+<p class="sub">It takes less than a minute.</p>
+{% if error %}<div class="banner red" role="alert">{{error}}</div>{% endif %}
+<form method="post" autocomplete="on">
+  <label>Full name<input name="name" value="{{form.get('name','')}}" required minlength="2" maxlength="40" autocomplete="name" placeholder="Your name"></label>
+  <label>Email<input type="email" name="email" value="{{form.get('email','')}}" required maxlength="120" autocomplete="username" placeholder="you@example.com"></label>
+  <div class="two-col">
+    <label>Password<input type="password" name="password" required minlength="8" autocomplete="new-password" data-pw placeholder="At least 8 characters"></label>
+    <label>Confirm password<input type="password" name="confirm" required minlength="8" autocomplete="new-password" data-pw placeholder="Repeat password"></label>
+  </div>
+  <label class="check"><input type="checkbox" data-show> Show passwords</label>
+  <button class="btn wide-btn">Create account →</button>
+</form>
+<p class="switch">Already registered? <a href="/login">Log in</a></p>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block body %}
+<section class="card chat">
+  <div class="chat-head"><span class="bot">🤖</span><div><b>Medi, your health assistant</b><small>● Online · text and voice</small></div>
+    <button class="mini" id="speak" aria-pressed="false">🔇 Voice off</button><button class="mini" id="new">New chat</button></div>
+  <div id="log" aria-live="polite"></div>
+  <div id="quick"></div>
+  <form id="send"><button type="button" class="mic" id="mic" aria-label="Speak">🎤</button><input id="msg" autocomplete="off" maxlength="500" placeholder="Type or speak your symptoms…" aria-label="Message" required><button class="btn">Send ➤</button></form>
+</section>
+<script src="/static/chat.js"></script>
+{% endblock %}

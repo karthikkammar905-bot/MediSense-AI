@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Health Assistant</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||"ocean"}catch(e){}</script>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="shell">
+<nav>
+  <a class="brand" href="/"><span class="logo">✚</span><span>AI Health<br><b>Assistant</b></span></a>
+  <div class="menu">
+    {% for url, key, icon, name in [('/','home','🏠','Dashboard'),('/chat','chat','🤖','Chatbot'),('/check','check','🩺','Symptoms'),('/bmi','bmi','⚖️','BMI'),('/exercise','exercise','🏃','Exercise'),('/diet','diet','🥗','Diet'),('/reminders','reminders','💊','Reminders'),('/report','report','📊','Weekly report'),('/firstaid','firstaid','⛑️','First aid'),('/history','history','🕘','History'),('/insights','insights','🧠','AI insights')] %}
+    <a href="{{url}}" class="{{'on' if page==key}}"><span>{{icon}}</span>{{name}}</a>
+    {% endfor %}
+  </div>
+  <div class="who"><span class="avatar">{{user.name[0]|upper}}</span><div><b>{{user.name}}</b><form method="post" action="/logout"><button>Log out</button></form></div></div>
+  <div class="themes" role="group" aria-label="Colour theme"><span>Theme</span><button data-t="ocean" title="Ocean" aria-label="Ocean theme"></button><button data-t="sunset" title="Sunset" aria-label="Sunset theme"></button><button data-t="mint" title="Mint (light)" aria-label="Mint light theme"></button></div>
+</nav>
+<div class="content">
+<main>{% block body %}{% endblock %}</main>
+<footer>Educational student project. Not a medical diagnosis and not a replacement for a doctor. Emergency in India: 112 / 108.</footer>
+</div>
+</div>
+<div id="toast" role="alert"></div>
+<script src="/static/remind.js"></script>
+<script src="/static/theme.js"></script>
+</body>
+</html>

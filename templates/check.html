@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block body %}
+<h1 class="title">🩺 Symptom Checker</h1>
+<p class="sub">Pick symptoms or describe them. Danger signs are checked before the AI model runs.</p>
+<div class="grid">
+<form id="form" class="card">
+  <h2><i>1</i> About you</h2>
+  <div class="row">
+    <label>Age<input type="number" id="age" min="0" max="120" value="21" required></label>
+    <label>Days unwell<input type="number" id="days" min="0" max="365" value="2" required></label>
+    <label>Severity<select id="severity"><option value="mild">Mild</option><option value="moderate">Moderate</option><option value="severe">Severe</option></select></label>
+  </div>
+  <h2><i>2</i> Your symptoms <small id="count">0 selected</small></h2>
+  <textarea id="text" rows="2" placeholder="Describe in words, e.g. I have fever and body pain, but no cough"></textarea>
+  {% for group, items in groups.items() %}
+  <h3>{{group}}</h3>
+  <div class="chips">
+    {% for key, label in items.items() %}
+    <label class="chip {{'danger' if key in emergency}}"><input type="checkbox" value="{{key}}"><span>{{label}}</span></label>
+    {% endfor %}
+  </div>
+  {% endfor %}
+  <div class="actions">
+    <button class="btn">Analyse symptoms →</button>
+    <button type="reset" class="btn ghost">Reset</button>
+  </div>
+</form>
+
+<aside id="result" class="card" aria-live="polite">
+  <div class="empty"><div class="big">🩺</div><h2>Your assessment appears here</h2><p>Select at least two symptoms and press <b>Analyse</b>.</p></div>
+</aside>
+</div>
+<script src="/static/app.js"></script>
+{% endblock %}

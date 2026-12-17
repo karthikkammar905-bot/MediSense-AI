@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="stats">
+  <div class="card"><b>{{n_sym}}</b>symptoms</div>
+  <div class="card"><b>{{n_con}}</b>conditions</div>
+  <div class="card"><b>{{n_rows}}</b>training records</div>
+  <div class="card"><b>{{scores[best].accuracy}}%</b>test accuracy</div>
+</div>
+<section class="card">
+  <h2>Algorithm comparison</h2>
+  <p>Selected model: <b>{{best}}</b></p>
+  {% for name, s in scores.items() %}
+  <div class="metric"><span>{{name}}</span><div class="bar"><u style="width:{{s.accuracy}}%"></u></div><em>{{s.accuracy}}%</em></div>
+  {% endfor %}
+  <p class="note">Measured on a 20% hold-out of synthetic data generated for this project. This is not clinical accuracy.</p>
+</section>
+<section class="card">
+  <h2>How it works</h2>
+  <div class="flow"><span>Symptoms and text</span>→<span>Keyword extraction</span>→<span>Emergency rules</span>→<span>ML model</span>→<span>Triage advice</span></div>
+</section>
+{% endblock %}

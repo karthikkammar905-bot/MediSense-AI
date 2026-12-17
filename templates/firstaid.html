@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block body %}
+<h1 class="title">⛑️ First Aid Guide</h1><p class="sub">Basic steps only. For anything serious call 112 first.</p>
+<div class="three">{% for key, (icon, name, steps) in items.items() %}<div class="card"><h2>{{icon}} {{name}}</h2><ol>{% for s in steps %}<li>{{s}}</li>{% endfor %}</ol></div>{% endfor %}</div>
+{% endblock %}

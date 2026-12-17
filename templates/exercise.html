@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block body %}
+<h1 class="title">🏃 Exercise Suggestions</h1><p class="sub">Start gently. Stop if you feel pain, dizziness or breathlessness. Ask a doctor first if you have a health condition.</p>
+{% for level, items in plans.items() %}
+<h3>{{level}}</h3>
+<div class="tiles">{% for icon, name, time in items %}<div class="tile"><span>{{icon}}</span><b>{{name}}</b><small>{{time}}</small></div>{% endfor %}</div>
+{% endfor %}
+{% endblock %}

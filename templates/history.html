@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block body %}
+<section class="card">
+  <h2>Assessment history</h2>
+  {% if rows %}
+  <div class="scroll"><table>
+    <tr><th>Date</th><th>Age</th><th>Symptoms</th><th>Top match</th><th>Recommendation</th></tr>
+    {% for r in rows %}
+    <tr><td>{{r[1]}}</td><td>{{r[2] if r[2] is not none else "-"}}</td><td>{{r[3]}}</td><td><b>{{r[4]}}</b></td><td><span class="badge {{r[6]}}">{{r[5]}}</span></td></tr>
+    {% endfor %}
+  </table></div>
+  <form method="post" action="/history/clear"><button class="btn ghost">Clear history</button></form>
+  {% else %}<p class="empty">No assessments yet.</p>{% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block body %}
+<h1 class="title">💊 Medicine Reminder</h1><p class="sub">Enter medicines exactly as your doctor prescribed them. Alerts appear while this website is open.</p>
+<div class="two">
+<form method="post" class="card">
+  <label>Medicine or task<input name="name" maxlength="60" required placeholder="e.g. Vitamin tablet"></label>
+  <label>Time<input type="time" name="at" required></label>
+  <label>Note<input name="note" maxlength="100" placeholder="e.g. after breakfast"></label>
+  <button class="btn">Add reminder</button>
+  <button type="button" class="btn ghost" id="allow">🔔 Allow notifications</button>
+</form>
+<div class="card">
+  <h2>Today's schedule</h2>
+  {% for r in reminders %}
+  <div class="row-item"><time>{{r.at}}</time><div><b>{{r.name}}</b><small>{{r.note}}</small></div>
+    {% if r.taken %}<span class="badge green">Taken ✓</span>{% else %}<form method="post" action="/reminders/{{r.id}}/taken"><button class="mini">Mark taken</button></form>{% endif %}
+    <form method="post" action="/reminders/{{r.id}}/delete"><button class="mini del" aria-label="Delete">✕</button></form></div>
+  {% else %}<p class="note">No reminders yet.</p>{% endfor %}
+</div>
+</div>
+{% endblock %}

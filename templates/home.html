@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block body %}
+<header class="hero">
+  <div>
+    <p class="tag">Your smart wellness companion</p>
+    <h1>Hello, {{user.name.split()[0]}}! How can I <span>help you</span> today?</h1>
+    <p>Check symptoms, chat or talk with the assistant, track your health and never miss a reminder.</p>
+    <a class="btn" href="/chat">💬 Start chatting</a> <a class="btn ghost" href="/check">🩺 Check symptoms</a>
+  </div>
+  <svg class="orb" viewBox="0 0 240 240" aria-hidden="true">
+    <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop style="stop-color:var(--cyan)"/><stop offset="1" style="stop-color:var(--pink)"/></linearGradient></defs>
+    <g fill="none" stroke="url(#g)"><circle cx="120" cy="120" r="108" stroke-width="2" stroke-dasharray="4 10"/><circle cx="120" cy="120" r="88" stroke-width="3" stroke-dasharray="120 40"/></g>
+    <circle cx="120" cy="120" r="68" fill="url(#g)" opacity=".18"/>
+    <path d="M120 166c-40-26-50-44-42-60 8-16 32-16 42 2 10-18 34-18 42-2 8 16-2 34-42 60z" fill="url(#g)"/>
+    <polyline points="52,124 96,124 108,102 124,148 138,114 148,124 190,124" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</header>
+<div class="stats">
+  <div class="card"><b>{{checks}}</b>health checks</div>
+  <div class="card"><b>{{water}}</b>glasses of water today<form method="post" action="/water"><button class="mini">+ Add glass</button></form></div>
+  <div class="card"><b>{{reminders|rejectattr('taken')|list|length}}</b>reminders pending</div>
+  <div class="card tip">💡 <span>{{tip}}</span></div>
+</div>
+<div class="tiles">
+  {% for url, icon, name, text in [('/chat','🤖','AI Chatbot','Text or voice conversation'),('/check','🩺','Symptom Checker','Possible conditions and urgency'),('/bmi','⚖️','BMI Calculator','Know your body mass index'),('/exercise','🏃','Exercise','Simple routines for every level'),('/diet','🥗','Diet Plan','Everyday meal ideas'),('/reminders','💊','Medicine Reminder','Alerts at the right time'),('/report','📊','Weekly Report','Your last seven days'),('/firstaid','⛑️','First Aid','Quick steps for common injuries')] %}
+  <a class="tile" href="{{url}}"><span>{{icon}}</span><b>{{name}}</b><small>{{text}}</small></a>
+  {% endfor %}
+</div>
+{% endblock %}

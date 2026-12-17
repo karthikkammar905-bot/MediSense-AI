@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block body %}
+<h1 class="title">🥗 Diet Plan</h1><p class="sub">General meal ideas for healthy adults. If you are under 18, pregnant or have a health condition, ask a doctor or dietitian.</p>
+<form class="card inline">
+  <label>Goal<select name="goal">{% for g in goals %}<option {{'selected' if g==goal}}>{{g}}</option>{% endfor %}</select></label>
+  <label>Food<select name="food"><option value="veg" {{'selected' if food=='veg'}}>Vegetarian</option><option value="nonveg" {{'selected' if food=='nonveg'}}>Non-vegetarian</option></select></label>
+  <button class="btn">Generate plan</button>
+</form>
+<div class="tiles">{% for (icon, meal), text in meals %}<div class="tile"><span>{{icon}}</span><b>{{meal}}</b><small>{{text}}</small></div>{% endfor %}</div>
+{% endblock %}
